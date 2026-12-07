@@ -12,21 +12,32 @@ def collatz_sequence(n:int) ->list[int]:
 
     return sequence    
 
+
 if __name__ == "__main__":
-    number = int(input("starting number: "))
 
-    print("starting number:", number)
+    number = int(input("Enter a positive integer: "))
+
     if number > 0:
-        print(collatz_sequence(number))
-    else:
-        print("Please enter a positive integer.") 
 
-    number_of_length = len(collatz_sequence(number))
-    print("number of interations for the number", number, "is", number_of_length-1)
-    print("sequence length:", number_of_length)
-    print("maximum value in the sequence:", max(collatz_sequence(number)))
-    print("minimum value in the sequence:", min(collatz_sequence(number)))
-    print("Average of the numbers in the sequence:", sum(collatz_sequence(number))/number_of_length)
-    print("The sum of the numbers that appear in the sequence is:", sum (collatz_sequence(number)))
-    #iterations are 1 unit less than the length
-        
+        sequence = collatz_sequence(number)
+        print(sequence)
+
+        number_of_length = len(sequence)
+
+        print("Number of iterations for the number", number,
+              "is", number_of_length - 1)
+
+        print("Sequence length:", number_of_length)
+
+        print("Maximum value in the sequence:", max(sequence))
+
+        print("Minimum value in the sequence:", min(sequence))
+
+        print("Average of the numbers in the sequence:",
+              sum(sequence) / number_of_length)
+
+        print("The sum of the numbers that appear in the sequence:",
+              sum(sequence))
+
+    else:
+        print("Please enter a positive integer.")
